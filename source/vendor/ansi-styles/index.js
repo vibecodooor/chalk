@@ -208,24 +208,25 @@ function assembleStyles() {
 					return 90 + (code - 8);
 				}
 
-				let red;
-				let green;
-				let blue;
-
-				if (code >= 232) {
-					red = (((code - 232) * 10) + 8) / 255;
-					green = red;
-					blue = red;
-				} else {
-					code -= 16;
-
-					const remainder = code % 36;
-
-					red = Math.floor(code / 36) / 5;
-					green = Math.floor(remainder / 6) / 5;
-					blue = (remainder % 6) / 5;
+				// Match color-convert's grayscale thresholds.
+				if (code >= 251) {
+					return 97;
 				}
 
+				if (code >= 244) {
+					return 37;
+				}
+
+				if (code >= 232) {
+					return 30;
+				}
+
+				code -= 16;
+
+				const remainder = code % 36;
+				const red = Math.floor(code / 36) / 5;
+				const green = Math.floor(remainder / 6) / 5;
+				const blue = (remainder % 6) / 5;
 				const value = Math.max(red, green, blue) * 2;
 
 				if (value === 0) {
